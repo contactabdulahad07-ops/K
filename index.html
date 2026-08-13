@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe 🌌❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:#020313;
+  color:white;
+}
+
+body{
+  position:relative;
+}
+
+/* SPACE BACKGROUND */
+.space{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-5;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(80,40,180,.25),transparent 30%),
+    radial-gradient(circle at 80% 70%,rgba(20,100,180,.22),transparent 30%),
+    radial-gradient(circle at 50% 50%,rgba(140,40,160,.12),transparent 45%),
+    #020313;
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%,white,transparent),
+    radial-gradient(1px 1px at 20% 80%,white,transparent),
+    radial-gradient(2px 2px at 30% 40%,white,transparent),
+    radial-gradient(1px 1px at 40% 15%,white,transparent),
+    radial-gradient(2px 2px at 50% 75%,white,transparent),
+    radial-gradient(1px 1px at 60% 30%,white,transparent),
+    radial-gradient(2px 2px at 70% 65%,white,transparent),
+    radial-gradient(1px 1px at 80% 20%,white,transparent),
+    radial-gradient(2px 2px at 90% 50%,white,transparent),
+    radial-gradient(1px 1px at 15% 55%,white,transparent),
+    radial-gradient(1px 1px at 55% 10%,white,transparent),
+    radial-gradient(2px 2px at 85% 85%,white,transparent);
+  animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.45}
+  to{opacity:1}
+}
+
+.nebula{
+  position:absolute;
+  width:600px;
+  height:300px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) rotate(-20deg);
+  background:radial-gradient(ellipse,rgba(130,60,220,.18),transparent 65%);
+  filter:blur(25px);
+}
+
+.planet{
+  position:absolute;
+  border-radius:50%;
+  opacity:.8;
+  box-shadow:0 0 40px rgba(100,160,255,.35);
+}
+
+.planet.one{
+  width:90px;
+  height:90px;
+  right:8%;
+  top:12%;
+  background:radial-gradient(circle at 35% 30%,#9c9cff,#29255e 60%,#09091e);
+}
+
+.planet.two{
+  width:45px;
+  height:45px;
+  left:7%;
+  bottom:15%;
+  background:radial-gradient(circle at 30% 30%,#ff9fcf,#49205c 65%,#16091f);
+}
+
+/* SHOOTING STAR */
+.shooting-star{
+  position:absolute;
+  width:120px;
+  height:2px;
+  background:linear-gradient(90deg,white,transparent);
+  transform:rotate(-35deg);
+  top:20%;
+  left:-150px;
+  animation:shoot 7s linear infinite;
+}
+
+@keyframes shoot{
+  0%{left:-150px;top:15%;opacity:0}
+  10%{opacity:1}
+  25%{left:110%;top:55%;opacity:0}
+  100%{left:110%;top:55%;opacity:0}
+}
+
+/* SCREENS */
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+
+.screen.active{
+  display:flex;
+  animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.97)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.card{
+  width:min(92%,650px);
+  max-height:90vh;
+  overflow:auto;
+  padding:30px 22px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:25px;
+  background:rgba(5,7,30,.58);
+  backdrop-filter:blur(14px);
+  box-shadow:
+    0 0 40px rgba(80,70,255,.18),
+    inset 0 0 30px rgba(255,255,255,.025);
+}
+
+h1{
+  font-size:clamp(30px,7vw,58px);
+  margin-bottom:15px;
+}
+
+h2{
+  font-size:clamp(25px,6vw,42px);
+  margin-bottom:15px;
+}
+
+p{
+  line-height:1.7;
+  color:#e5e7ff;
+  font-size:16px;
+}
+
+.glow{
+  text-shadow:0 0 10px #fff,0 0 25px #8b7cff;
+}
+
+button{
+  border:0;
+  margin-top:22px;
+  padding:13px 25px;
+  border-radius:30px;
+  cursor:pointer;
+  color:white;
+  font-size:16px;
+  background:linear-gradient(135deg,#6c4cff,#c64cff);
+  box-shadow:0 0 20px rgba(130,80,255,.45);
+  transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+/* LOCK */
+.lock-icon{
+  font-size:65px;
+  margin-bottom:10px;
+}
+
+input{
+  width:min(100%,320px);
+  padding:14px 18px;
+  margin-top:18px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,.2);
+  outline:none;
+  background:rgba(0,0,0,.4);
+  color:white;
+  text-align:center;
+  font-size:16px;
+}
+
+.error{
+  color:#ff9a9a;
+  min-height:22px;
+  margin-top:10px;
+}
+
+/* MEMORIES */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.photo{
+  height:130px;
+  border-radius:15px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.15);
+  background:linear-gradient(135deg,#17153c,#40235a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:35px;
+}
+
+/*
+  Apni photos lagani hon to .photo ke andar
+  emoji ki jagah <img src="photo1.jpg"> laga dena.
+*/
+
+@media(max-width:500px){
+  .gallery{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .photo{
+    height:105px;
+  }
+
+  .card{
+    padding:25px 17px;
+  }
+}
+
+/* LETTER */
+.envelope{
+  font-size:90px;
+  cursor:pointer;
+  animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-10px)}
+}
+
+.letter{
+  display:none;
+  text-align:left;
+  margin-top:20px;
+  padding:20px;
+  border-radius:18px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.letter.open{
+  display:block;
+  animation:fadeIn .6s ease;
+}
+
+/* TEDDIES */
+.teddies{
+  font-size:75px;
+  margin:20px 0;
+  animation:float 2s infinite;
+}
+
+/* CAKE */
+.cake-area{
+  margin:25px auto;
+  position:relative;
+  width:220px;
+  height:220px;
+}
+
+.cake{
+  position:absolute;
+  bottom:15px;
+  left:20px;
+  width:180px;
+  height:110px;
+}
+
+.layer{
+  position:absolute;
+  left:0;
+  width:180px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.layer.bottom{
+  bottom:0;
+  height:45px;
+  background:linear-gradient(#b76cff,#6323a5);
+}
+
+.layer.middle{
+  bottom:35px;
+  height:42px;
+  left:10px;
+  width:160px;
+  background:linear-gradient(#ff82cf,#b72f8b);
+}
+
+.layer.top{
+  bottom:68px;
+  height:38px;
+  left:25px;
+  width:130px;
+  background:linear-gradient(#ffb2e7,#ff65bd);
+}
+
+.cream{
+  position:absolute;
+  bottom:99px;
+  left:25px;
+  width:130px;
+  height:15px;
+  border-radius:50%;
+  background:#fff;
+}
+
+.candle{
+  position:absolute;
+  width:8px;
+  height:38px;
+  bottom:105px;
+  background:#fff;
+  border-radius:4px;
+}
+
+.candle:nth-child(1){left:50px}
+.candle:nth-child(2){left:75px}
+.candle:nth-child(3){left:100px}
+.candle:nth-child(4){left:125px}
+.candle:nth-child(5){left:150px}
+
+.flame{
+  position:absolute;
+  width:12px;
+  height:18px;
+  border-radius:50% 50% 50% 50%;
+  background:#ffd34d;
+  top:-18px;
+  left:-2px;
+  box-shadow:0 0 15px #ffcf33;
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(.9)}
+  to{transform:scale(1.1)}
+}
+
+.knife{
+  display:inline-block;
+  font-size:50px;
+  transition:1s;
+}
+
+.knife.cut{
+  transform:translateX(70px) rotate(-25deg);
+}
+
+/* PROMISE */
+.promise{
+  margin:10px 0;
+  padding:12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border-left:3px solid #b78cff;
+}
+
+/* FINAL */
+.big-heart{
+  font-size:80px;
+  animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:14px;
+  top:-20px;
+  z-index:20;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="space">
+  <div class="stars"></div>
+  <div class="nebula"></div>
+  <div class="planet one"></div>
+  <div class="planet two"></div>
+  <div class="shooting-star"></div>
+</div>
+
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen1">
+  <div class="card">
+    <div class="lock-icon">🔐</div>
+    <h2 class="glow">A Secret Universe</h2>
+    <p>This little universe is only for someone special. 🌌❤️</p>
+
+    <input id="password" type="password" placeholder="Enter password">
+
+    <div class="error"
